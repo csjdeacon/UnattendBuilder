@@ -14,7 +14,7 @@
 
 La aplicación permite configurar visualmente todas las fases de Windows Setup —idioma, cuentas, privacidad, ajustes del sistema, eliminación de software preinstalado y una nueva fase de instalación de programas— y exportar el XML listo para usar, sin tocar el registro ni el USB a mano.
 
-![Vista general de UnattendBuilder ES](docs/captura-general.png)
+![Vista general de UnattendBuilder ES](docs/Screenshot_5.jpg)
 
 *Vista general de la edición española: interfaz completa en español, sin botón de idioma y con el tema Claro/Oscuro sin iconos.*
 
@@ -55,7 +55,7 @@ La nueva página **«17. Instalación de programas posteriores a la instalación
 - Instalación mediante **winget**, **Microsoft Store**, **MSI**, **EXE portable** o **script de PowerShell**.
 - Generación automática del script `07-Install-Apps.ps1` dentro de `C:\Windows\Setup\Scripts`.
 
-![Sección 17: instalación de programas](docs/captura-menu-17.png)
+![Sección 17: instalación de programas](docs/Screenshot_8.jpg)
 
 *Sección 17: cabecera, contador y catálogo de programas por categorías (vista ampliada del panel de contenido).*
 

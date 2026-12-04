@@ -1,81 +1,132 @@
 <div align="right">
-  <a href="README_AR.md">
-    <img src="https://img.shields.io/badge/🌍_Read_in_Arabic-0A84FF?style=for-the-badge" alt="Read in Arabic" />
-  </a>
+  <a href="README_EN.md">English</a> · <a href="README_AR.md">العربية</a>
 </div>
 
-# 🪟 UnattendBuilder — Windows 10/11 Unattended Setup & Ventoy Auto-Install Builder
+# 🪟 UnattendBuilder — Edición española
 
-<div align="center">
-  <a href="https://github.com/Esam-Haraz/UnattendBuilder/releases/latest/download/UnattendBuilder.exe">
-    <img src="https://img.shields.io/badge/⬇_Download_Latest-UnattendBuilder.exe-2ea44f?style=for-the-badge&logo=windows" alt="Download UnattendBuilder" />
-  </a>
-</div>
+![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011-0A84FF?style=for-the-badge&logo=windows)
+![Idioma](https://img.shields.io/badge/Idioma-Espa%C3%B1ol-DC3545?style=for-the-badge)
+![Licencia](https://img.shields.io/badge/Licencia-CC%20BY--SA%204.0-2EA44F?style=for-the-badge)
 
-**UnattendBuilder** is a standalone, zero-dependency Windows desktop application for generating clean, validated **`autounattend.xml`** answer files for **Windows 10 & Windows 11**, paired with one-click **Ventoy USB Auto-Installation** integration.
+**UnattendBuilder ES** es una adaptación al español de [UnattendBuilder](https://github.com/Esam-Haraz/UnattendBuilder), la herramienta de **Esam-Haraz** para generar archivos de respuesta `autounattend.xml` válidos para **Windows 10 y Windows 11**, con integración de autoinstalación para USB **Ventoy**.
 
-Instead of manually clicking through Windows Setup screens, bypassing hardware checks, skipping Microsoft Account prompts, configuring privacy settings, tweaking File Explorer/Taskbar, and uninstalling dozens of pre-installed bloatware apps after every format, **UnattendBuilder** lets you configure all 16 setup stages visually—with a clear explanation under every option—and apply the resulting `autounattend.xml` directly to your **Ventoy** flash drive.
+La aplicación permite configurar visualmente todas las fases de Windows Setup —idioma, cuentas, privacidad, ajustes del sistema, eliminación de software preinstalado y una nueva fase de instalación de programas— y exportar el XML listo para usar, sin tocar el registro ni el USB a mano.
 
----
+![Vista general de UnattendBuilder ES](docs/captura-general.png)
 
-## ⚙️ How UnattendBuilder Works
-
-1. **Configure Your Ideal Windows Image:** Choose your Target OS (`Windows 11` or `Windows 10`) and walk through the 16 organized sections—every option includes a plain-language description underneath explaining exactly what it does.
-2. **Portable Profile Persistence:** Your choices are saved alongside the executable in `UnattendBuilder Profile.json` so you can tweak and regenerate `autounattend.xml` anytime.
-3. **Export & Apply Straight to Ventoy USB:** Click **Export autounattend.xml...** to save your answer file, then either:
-   - **Apply directly to your Ventoy USB in one click** (auto-detects your USB drive & Windows `.iso` files, copies `autounattend.xml` to `/ventoy/autounattend.xml`, and safely updates `/ventoy/ventoy.json` while backing up any existing config to `ventoy.json.bak`), or
-   - Follow the built-in **VentoyPlugson** step-by-step guide / copy the ready-made `ventoy.json` snippet.
+*Vista general de la edición española: interfaz completa en español, sin botón de idioma y con el tema Claro/Oscuro sin iconos.*
 
 ---
 
-## ✨ Key Features
+## ✨ Cambios respecto a la versión original de Esam-Haraz
 
-* **Bilingual Interface (English & Arabic RTL):** Defaults to English with instant live switching to full Arabic (`عربي` / `English`), persisted automatically in `ui_settings.json`.
-* **Native Windows 11 Dark & Light Themes:** Resizable native Windows 11 window frame with **Dark Slate** and **Light Mode**, including synchronized native title bar coloring.
-* **Clear Explanation Under Every Option:** No cryptic XML tags or guesswork—every checkbox, dropdown, visual effect, and bloatware item explains its exact effect on Windows.
-* **Context-Aware Warnings:** Compatibility and security warnings appear only inside their relevant section tab (e.g., Windows Defender, UAC/Windows Update/Smart App Control, Microsoft Store/Winget).
-* **Safe Disk Handling by Design:** Disk selection and partitioning remain 100% interactive during Windows Setup—UnattendBuilder never wipes or auto-partitions any drive.
-* **Built-in XML Preview & Validation:** Inspect the exact UTF-8 `autounattend.xml` before exporting, with live validation for computer names, local usernames, and product keys.
+| Área | Versión original | Edición española |
+| :--- | :--- | :--- |
+| **Interfaz** | Bilingüe inglés/árabe | **100 % en español**, sin textos en árabe ni en inglés |
+| **Sección 1 — Región e idioma** | Idiomas y teclados internacionales | **23 variantes de español**, **22 teclados** y **21 GeoIds** hispanos |
+| **Idiomas de entrada** | Lista con entradas preestablecidas | **Sección vacía por defecto**, sin entradas preestablecidas en los desplegables |
+| **Sección 16 — Bloatware** | Apps preinstaladas de Windows | Se añade **Microsoft Edge** como opción extraíble, con aviso de que puede romper partes del sistema |
+| **Sección 17** | No existía | **Nueva fase de instalación posterior** con 59 programas y 10 categorías |
+| **Barra superior** | Botón de idioma «Español» con globo 🌐 | Botón eliminado; tema **Claro/Oscuro** sin iconos |
+| **Acerca de** | Autor original y copyright | Autor original, fork y licencia **CC BY-SA 4.0**, sin el símbolo `©` |
+| **Catálogo** | Apps básicas | Se añaden ArtCraft Launcher, FotoSimple, .NET 10, K-Lite, Java, Winhance, PC Manager, WinUtil y Optimizer |
+
+### 🌍 Sección 1: español completo
+
+- 23 variantes: España, México, Argentina, Bolivia, Chile, Colombia, Costa Rica, Cuba, República Dominicana, Ecuador, El Salvador, Guatemala, Honduras, Nicaragua, Panamá, Paraguay, Perú, Puerto Rico, Uruguay, Venezuela, Estados Unidos, Guinea Ecuatorial y Latinoamérica.
+- 22 distribuciones de teclado en español.
+- 21 ubicaciones/GeoIds hispanos.
+- El perfil por defecto usa `es-ES`, teclado `0c0a:0000040a`, GeoId **217** y zona horaria **Romance Standard Time**.
+- Los idiomas de entrada se dejan **vacíos**: no se rellenan solos ni al cargar un perfil antiguo. El XML conserva el teclado de instalación de `windowsPE` y omite el `<InputLocale>` vacío de `oobeSystem`.
+
+### 🧹 Sección 16: quitar Microsoft Edge
+
+Se incorpora **Microsoft Edge** a la lista de software preinstalado que se puede eliminar. La opción incluye una advertencia clara: **quitar Edge puede romper partes del sistema**, como WebView2 o aplicaciones que dependen de él. Se genera un bloque de PowerShell específico y la eliminación solo se aplica si el usuario la marca.
+
+### 🆕 Sección 17: instalar programas después de Windows
+
+La nueva página **«17. Instalación de programas posteriores a la instalación»** permite seleccionar aplicaciones para que se instalen automáticamente tras el primer inicio de sesión. Incluye:
+
+- Interruptor general para activar o desactivar toda la fase.
+- Buscador y contador de programas seleccionados.
+- **10 categorías** y **59 aplicaciones**.
+- Instalación mediante **winget**, **Microsoft Store**, **MSI**, **EXE portable** o **script de PowerShell**.
+- Generación automática del script `07-Install-Apps.ps1` dentro de `C:\Windows\Setup\Scripts`.
+
+![Sección 17: instalación de programas](docs/captura-menu-17.png)
+
+*Sección 17 con el catálogo por categorías, el buscador y el contador de programas seleccionados.*
+
+| Categoría | Apps | Ejemplos |
+| :--- | :---: | :--- |
+| Navegadores | 5 | Chrome, Firefox, Brave, Opera, Vivaldi |
+| Compresores y archivadores | 4 | 7-Zip, WinRAR, NanaZip, PeaZip |
+| Personalización | 5 | PowerToys, Nilesoft Shell, AutoHotkey, TranslucentTB, Rainmeter |
+| PDF y ofimática | 6 | Acrobat Reader, SumatraPDF, PDF-XChange, LibreOffice, WPS Office, ArtCraft Launcher |
+| Lanzadores de juegos | 6 | Steam, Epic Games, GOG Galaxy, Ubisoft Connect, Playnite, EA App |
+| Imágenes y capturas | 7 | FastStone Capture, Lightshot, Greenshot, ShareX, IrfanView, Paint.NET, FotoSimple |
+| Clientes y mensajería | 7 | Discord, Telegram, Zoom, Slack, Signal, Beeper, WhatsApp |
+| Reproductores multimedia | 5 | VLC, AIMP, Audacity, foobar2000, MPC-HC |
+| Dependencias y entornos de ejecución | 10 | Visual C++ x64/x86, DirectX, .NET 8/10, .NET Desktop 10, WebView2, K-Lite, Java 21, Java 8 |
+| Optimizadores | 4 | Winhance, Microsoft PC Manager, WinUtil, Optimizer |
+
+### 📦 Paquetes que no están en winget
+
+| Paquete | Origen | Forma de instalación |
+| :--- | :--- | :--- |
+| **ArtCraft Launcher** | GitHub `storytold/craft-launcher` | MSI silencioso con `msiexec /qn` |
+| **FotoSimple** | GitHub `csjdeacon/FotoSimple` | EXE portable + acceso directo |
+| **WinUtil** | GitHub `ChrisTitusTech/winutil` | Script PowerShell + acceso directo |
+| **Optimizer** | GitHub `hellzerg/optimizer` | EXE + acceso directo |
+| **Microsoft PC Manager** | Microsoft Store (`9PM860492SZD`) | `winget install --source msstore` |
+
+El resto de programas usan `winget install --id … --source winget --exact --silent`.
+
+### ⚙️ Qué hace el script `07-Install-Apps.ps1`
+
+1. Espera unos segundos tras el inicio de sesión para dejar que Windows termine de arrancar.
+2. Crea la carpeta `%ProgramData%\UnattendBuilder\Apps`.
+3. Para winget y Microsoft Store ejecuta `winget install` con aceptación automática de acuerdos.
+4. Para MSI, EXE y scripts consulta la **API de GitHub** para localizar el asset más reciente, lo descarga y lo instala.
+5. Crea accesos directos en el escritorio público y en el menú Inicio para los programas portables.
+6. Registra todo en `C:\Windows\Setup\Scripts\AutoDeploy-Unattend.log`.
+
+### 🪟 Barra superior y «Acerca de»
+
+- Se elimina el botón del globo 🌐 que antes mostraba «Español» y no enlazaba a nada.
+- El botón de tema muestra solo **«Claro»** u **«Oscuro»**, sin los iconos `☀`/`🌙`.
+- «Acerca de» muestra el autor original, el fork y la licencia **Creative Commons CC BY-SA 4.0**, sin el símbolo `©`.
 
 ---
 
-## 📋 All 16 Configuration Sections
+## 🚀 Uso
 
-| # | Section | What It Configures |
-| :---: | :--- | :--- |
-| **1** | **Region & Language** | Windows UI language, User Locale, Home Location (GeoId), Setup UI language (with automatic dynamic Setup keyboard layout), and ordered input keyboard layouts. |
-| **2** | **Disk & Partition** | Kept intentionally interactive during Windows Setup so you safely pick the exact drive/partition on every PC. |
-| **3** | **Bypass Win11 Checks** | `LabConfig` registry bypasses for TPM 2.0, Secure Boot, 4 GB RAM, unsupported CPUs, and 64 GB storage (automatically disabled when targeting Windows 10). |
-| **4** | **Windows Defender** | Optional disable of Windows Defender services (`Start = 4`) during `specialize` (off by default, with clear security warning). |
-| **5** | **Windows Edition** | Auto-detect firmware BIOS/UEFI key, select any Windows 10/11 edition via Microsoft generic install keys (selection only, does not activate), or enter a custom 25-character key. |
-| **6** | **Computer Name** | Windows default (`DESKTOP-XXXXXXX`), random (`*`), or validated custom NetBIOS computer name. |
-| **7** | **Time Zone** | Standard Windows time zones (`tzutil /l`) applied automatically during `specialize`. |
-| **8** | **User Accounts** | Offline local Windows accounts (Administrators/Users), skips Microsoft Account OOBE requirement, and optional Auto-Logon with boot count. |
-| **9** | **File Explorer** | Hidden/system files visibility, always show file extensions, open to `This PC`, and Windows 11 taskbar `End task` right-click option. |
-| **10** | **Start & Taskbar** | Search box style, disable Widgets/News, left-aligned taskbar (Win11), hide Task View, and disable Bing web search in Start. |
-| **11** | **System Tweaks** | Windows Update policy, UAC, Smart App Control, SmartScreen, Fast Startup, System Restore, BitLocker auto-encryption prevention, Edge tweaks, mouse acceleration, and empty `Windows.old` cleanup. |
-| **12** | **Visual Effects** | Windows Default, Best Appearance, Best Performance, or Custom toggle for all 17 Windows Performance visual effects. |
-| **13** | **Desktop Icons** | Show `This PC`, `User's Files`, `Network`, `Recycle Bin`, and `Control Panel` on the desktop automatically. |
-| **14** | **Express Settings** | Pre-answer all OOBE privacy screens (Disable all tracking/telemetry, Windows default, or custom per-setting toggles). |
-| **15** | **Sticky Keys** | Keep default, disable the 5x Shift popup (`Flags = 506`), or specify custom flags. |
-| **16** | **Remove Bloatware** | Searchable grid of 59 pre-installed Windows apps, capabilities, and optional features (Copilot, Recall, OneDrive, Teams, Xbox, Clipchamp, Widgets, etc.) with Win11-only auto-filtering. |
+1. Ejecuta `UnattendBuilder-ES.exe` (Windows 10/11 x64, portable, sin instalación).
+2. Selecciona el sistema destino: **Windows 11** o **Windows 10**.
+3. Recorre las secciones 1–16 y ajusta lo que necesites. Cada opción incluye una descripción en español.
+4. En la sección **17**, activa la instalación posterior y marca los programas que quieras.
+5. Pulsa **Exportar autounattend.xml…** o **Vista previa XML** para revisar el resultado.
+6. Copia el XML a `/ventoy/autounattend.xml` o usa **💾 USB Ventoy** para aplicarlo automáticamente.
+
+> La partición del disco sigue siendo interactiva durante Windows Setup: UnattendBuilder no borra ni particiona discos automáticamente.
 
 ---
 
-## 💾 Using `autounattend.xml` with Ventoy
+## ✅ Validación
 
-### Option A — Direct One-Click Apply (Built into UnattendBuilder)
-1. Plug in your **Ventoy** USB flash drive and click **Export autounattend.xml...** (or click **💾 Ventoy USB** in the top bar).
-2. Select your Ventoy drive (auto-detected) and pick your Windows `.iso` file from the scanned list.
-3. Click **⚡ Copy XML & Configure Ventoy USB Now** — UnattendBuilder copies `/ventoy/autounattend.xml`, backs up any existing `/ventoy/ventoy.json` to `ventoy.json.bak`, and merges the `auto_install` entry without touching your other Ventoy plugins.
+La edición española se ha comprobado con:
 
-### Option B — Manual Setup via `VentoyPlugson`
-1. Copy `autounattend.xml` to `/ventoy/autounattend.xml` on your Ventoy USB drive.
-2. Run `VentoyPlugson.exe`, select your Ventoy USB drive, and click **Start**.
-3. Open **Auto Installation Plugin** → click **Add** → enter your ISO path (e.g. `/Win11.iso`) and template path (`/ventoy/autounattend.xml`) → click **OK**.
+- **30 comprobaciones automáticas** de perfil, XML, catálogo, script y textos.
+- **Autotest de la interfaz** dentro del EXE: 17 secciones, 59 programas, perfil sin idiomas de entrada y XML válido.
+- **Análisis sintáctico de PowerShell** del script generado (programador e instalador interno): sin errores.
+- Arranque real del ejecutable final en Windows.
 
 ---
 
-## 📄 Author & License
-Developed by **Essam** — Copyright © 2026 Essam. All rights reserved.  
-Contact / Portfolio: [esam-haraz.github.io/hub](https://esam-haraz.github.io/hub/#contact)
+## 📄 Créditos y licencia
+
+- **Proyecto original:** [Esam-Haraz/UnattendBuilder](https://github.com/Esam-Haraz/UnattendBuilder) — autor original **Esam-Haraz**.
+- **Edición española y fork:** [csjdeacon/UnattendBuilder](https://github.com/csjdeacon/UnattendBuilder).
+- **Licencia:** [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Copyright 2026 Esam-Haraz (autor original) y csjdeacon (fork). Distribuido bajo licencia Creative Commons CC BY-SA 4.0.

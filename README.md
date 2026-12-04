@@ -1,5 +1,5 @@
 <div align="right">
-  <a href="README_EN.md">English</a> · <a href="README_AR.md">العربية</a>
+  
 </div>
 
 # 🪟 UnattendBuilder — Edición española

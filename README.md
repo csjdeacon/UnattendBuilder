@@ -8,6 +8,12 @@
 ![Idioma](https://img.shields.io/badge/Idioma-Espa%C3%B1ol-DC3545?style=for-the-badge)
 ![Licencia](https://img.shields.io/badge/Licencia-CC%20BY--SA%204.0-2EA44F?style=for-the-badge)
 
+<div align="center">
+  <a href="https://github.com/csjdeacon/UnattendBuilder/releases/latest/download/UnattendBuilder-ES.exe">
+    <img src="https://img.shields.io/badge/⬇_Descargar-UnattendBuilder--ES.exe-2EA44F?style=for-the-badge&logo=windows" alt="Descargar UnattendBuilder ES" />
+  </a>
+</div>
+
 **UnattendBuilder ES** es una adaptación al español de [UnattendBuilder](https://github.com/Esam-Haraz/UnattendBuilder), la herramienta de **Esam-Haraz** para generar archivos de respuesta `autounattend.xml` válidos para **Windows 10 y Windows 11**, con integración de autoinstalación para USB **Ventoy**.
 
 La aplicación permite configurar visualmente todas las fases de Windows Setup —idioma, cuentas, privacidad, ajustes del sistema, eliminación de software preinstalado y una nueva fase de instalación de programas— y exportar el XML listo para usar, sin tocar el registro ni el USB a mano.
@@ -55,7 +61,7 @@ La nueva página **«17. Instalación de programas posteriores a la instalación
 
 ![Sección 17: instalación de programas](docs/captura-menu-17.png)
 
-*Sección 17 con el catálogo por categorías, el buscador y el contador de programas seleccionados.*
+*Sección 17: cabecera, contador y catálogo de programas por categorías (vista ampliada del panel de contenido).*
 
 | Categoría | Apps | Ejemplos |
 | :--- | :---: | :--- |
@@ -96,6 +102,27 @@ El resto de programas usan `winget install --id … --source winget --exact --si
 - Se elimina el botón del globo 🌐 que antes mostraba «Español» y no enlazaba a nada.
 - El botón de tema muestra solo **«Claro»** u **«Oscuro»**, sin los iconos `☀`/`🌙`.
 - «Acerca de» muestra el autor original, el fork y la licencia **Creative Commons CC BY-SA 4.0**, sin el símbolo `©`.
+
+---
+
+## ⬇️ Descarga
+
+El ejecutable está publicado en la sección **Releases** del repositorio:
+
+- **[Descargar UnattendBuilder-ES.exe](https://github.com/csjdeacon/UnattendBuilder/releases/latest/download/UnattendBuilder-ES.exe)**
+
+| Dato | Valor |
+| :--- | :--- |
+| Archivo | `UnattendBuilder-ES.exe` |
+| Versión | 1.1 |
+| Tamaño | 37.467.817 bytes |
+| SHA-256 | `893FCDFCC56921A73F7677ACB24400DABEFD025CF68664912D63237509C8CB8B` |
+
+Es portable: no requiere instalación, solo Windows 10/11 x64. Para comprobar la descarga:
+
+```powershell
+Get-FileHash .\UnattendBuilder-ES.exe -Algorithm SHA256
+```
 
 ---
 

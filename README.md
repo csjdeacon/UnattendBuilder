@@ -1,7 +1,3 @@
-<div align="right">
-  
-</div>
-
 # 🪟 UnattendBuilder — Edición española
 
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011-0A84FF?style=for-the-badge&logo=windows)

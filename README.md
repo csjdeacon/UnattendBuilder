@@ -10,13 +10,13 @@
   </a>
 </div>
 
-**UnattendBuilder ES** es una adaptación al español de [UnattendBuilder](https://github.com/Esam-Haraz/UnattendBuilder), la herramienta de **Esam-Haraz** para generar archivos de respuesta `autounattend.xml` válidos para **Windows 10 y Windows 11**, con integración de autoinstalación para USB **Ventoy**.
+**UnattendBuilder ES** es una adaptación al español de [UnattendBuilder](https://github.com/Esam-Haraz/UnattendBuilder), basada en la **versión 1.2** de **Esam-Haraz**, para generar archivos de respuesta `autounattend.xml` válidos para **Windows 10 y Windows 11**, con integración de autoinstalación para USB **Ventoy**.
 
 La aplicación permite configurar visualmente todas las fases de Windows Setup —idioma, cuentas, privacidad, ajustes del sistema, eliminación de software preinstalado y una nueva fase de instalación de programas— y exportar el XML listo para usar, sin tocar el registro ni el USB a mano.
 
 ![Vista general de UnattendBuilder ES](docs/Screenshot_5.jpg)
 
-*Vista general de la edición española: interfaz completa en español, sin botón de idioma y con el tema Claro/Oscuro sin iconos.*
+*Vista general de la edición española sobre v1.2: navegación lateral con iconos, interfaz completa en español, sin botón de idioma y con el tema Claro/Oscuro sin iconos.*
 
 ---
 
@@ -29,9 +29,12 @@ La aplicación permite configurar visualmente todas las fases de Windows Setup �
 | **Idiomas de entrada** | Lista con entradas preestablecidas | **Sección vacía por defecto**, sin entradas preestablecidas en los desplegables |
 | **Sección 16 — Bloatware** | Apps preinstaladas de Windows | Se añade **Microsoft Edge** como opción extraíble, con aviso de que puede romper partes del sistema |
 | **Sección 17** | No existía | **Nueva fase de instalación posterior** con 59 programas y 10 categorías |
-| **Barra superior** | Botón de idioma «Español» con globo 🌐 | Botón eliminado; tema **Claro/Oscuro** sin iconos |
+| **Navegación (v1.2)** | Menú lateral con iconos y encabezado de sección | Se conserva la navegación lateral con iconos de v1.2, incluido el icono de la sección 17 |
+| **Barra lateral y barra inferior** | Botón de idioma con globo 🌐 (v1.1) y etiquetas con emojis | Botón de idioma eliminado; **Claro/Oscuro**, **Acerca de**, **USB Ventoy** y las acciones de perfil/XML sin iconos ni emojis |
 | **Acerca de** | Autor original y copyright | Autor original, fork y licencia **CC BY-SA 4.0**, sin el símbolo `©` |
 | **Catálogo** | Apps básicas | Se añaden ArtCraft Launcher, FotoSimple, .NET 10, K-Lite, Java, Winhance, PC Manager, WinUtil y Optimizer |
+
+Además, esta edición incorpora las novedades de **UnattendBuilder v1.2** (navegación lateral con iconos, encabezado de la sección activa, barra inferior de perfil y XML, y transiciones suaves), manteniendo toda la personalización en español de ediciones anteriores.
 
 ### 🌍 Sección 1: español completo
 
@@ -93,11 +96,12 @@ El resto de programas usan `winget install --id … --source winget --exact --si
 5. Crea accesos directos en el escritorio público y en el menú Inicio para los programas portables.
 6. Registra todo en `C:\Windows\Setup\Scripts\AutoDeploy-Unattend.log`.
 
-### 🪟 Barra superior y «Acerca de»
+### 🪟 Barra lateral, barra inferior y «Acerca de»
 
-- Se elimina el botón del globo 🌐 que antes mostraba «Español» y no enlazaba a nada.
-- El botón de tema muestra solo **«Claro»** u **«Oscuro»**, sin los iconos `☀`/`🌙`.
+- Se elimina el botón del globo 🌐 que antes mostraba «Español» y no enlazaba a nada; el selector de idioma no cambia la interfaz ni activa escritura de derecha a izquierda.
+- El botón de tema muestra solo **«Claro»** u **«Oscuro»**, sin iconos.
 - «Acerca de» muestra el autor original, el fork y la licencia **Creative Commons CC BY-SA 4.0**, sin el símbolo `©`.
+- Los botones de la barra inferior (**Restablecer valores**, **Guardar perfil**, **Vista previa XML**, **Exportar XML**) y **USB Ventoy** tampoco llevan emojis, en coherencia con el estilo de v1.2.
 
 ---
 
@@ -110,9 +114,9 @@ El ejecutable está publicado en la sección **Releases** del repositorio:
 | Dato | Valor |
 | :--- | :--- |
 | Archivo | `UnattendBuilder-ES.exe` |
-| Versión | 1.1 |
-| Tamaño | 37.467.817 bytes |
-| SHA-256 | `893FCDFCC56921A73F7677ACB24400DABEFD025CF68664912D63237509C8CB8B` |
+| Versión | 1.2 (edición española `v1.2-es`) |
+| Tamaño | 37.279.186 bytes |
+| SHA-256 | `7176C245C1E770B6AA3AF750D7D2D952B41854978C668AE71ED8C19369E95DB5` |
 
 Es portable: no requiere instalación, solo Windows 10/11 x64. Para comprobar la descarga:
 
@@ -128,8 +132,8 @@ Get-FileHash .\UnattendBuilder-ES.exe -Algorithm SHA256
 2. Selecciona el sistema destino: **Windows 11** o **Windows 10**.
 3. Recorre las secciones 1–16 y ajusta lo que necesites. Cada opción incluye una descripción en español.
 4. En la sección **17**, activa la instalación posterior y marca los programas que quieras.
-5. Pulsa **Exportar autounattend.xml…** o **Vista previa XML** para revisar el resultado.
-6. Copia el XML a `/ventoy/autounattend.xml` o usa **💾 USB Ventoy** para aplicarlo automáticamente.
+5. Pulsa **Exportar XML** o **Vista previa XML** para revisar el resultado.
+6. Copia el XML a `/ventoy/autounattend.xml` o usa **USB Ventoy** para aplicarlo automáticamente.
 
 > La partición del disco sigue siendo interactiva durante Windows Setup: UnattendBuilder no borra ni particiona discos automáticamente.
 
@@ -139,10 +143,9 @@ Get-FileHash .\UnattendBuilder-ES.exe -Algorithm SHA256
 
 La edición española se ha comprobado con:
 
-- **30 comprobaciones automáticas** de perfil, XML, catálogo, script y textos.
-- **Autotest de la interfaz** dentro del EXE: 17 secciones, 59 programas, perfil sin idiomas de entrada y XML válido.
-- **Análisis sintáctico de PowerShell** del script generado (programador e instalador interno): sin errores.
-- Arranque real del ejecutable final en Windows.
+- **71 comprobaciones automáticas** sobre los módulos de v1.2: perfil, XML, catálogo, scripts y textos en español.
+- **Análisis sintáctico de PowerShell** de todos los scripts generados, incluido `07-Install-Apps.ps1`: sin errores.
+- **Arranque real del ejecutable final** en Windows, con verificación de la navegación lateral, la barra inferior y las 10 categorías / 59 aplicaciones de la sección 17.
 
 ---
 
